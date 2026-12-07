@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>VoxBridge — AI Multilingual Speech Translator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <div class="app-shell">
+        <!-- Brand Header (Left top on desktop, Top-left on mobile) -->
+        <header class="brand-area">
+            <div class="brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="2" y="10" width="3.5" height="8" rx="1.75" fill="currentColor" opacity="0.7"/>
+                    <rect x="8.5" y="5" width="3.5" height="18" rx="1.75" fill="currentColor"/>
+                    <rect x="15" y="8" width="3.5" height="12" rx="1.75" fill="currentColor" opacity="0.9"/>
+                    <rect x="21.5" y="11" width="3.5" height="6" rx="1.75" fill="currentColor" opacity="0.7"/>
+                </svg>
+            </div>
+            <div class="brand-copy">
+                <h1 class="brand-title">VoxBridge</h1>
+                <p class="brand-subtitle">Real-Time Speech &amp; Text Translator</p>
+            </div>
+        </header>
+
+        <!-- Action Toolbar (Left bottom on desktop, Top-right on mobile) -->
+        <nav class="actions-area" aria-label="Application Controls">
+            <button type="button" id="btnAutoSpeak" class="action-btn is-active" title="Auto Speak: ON (click to mute)" aria-pressed="true">
+                <span class="action-icon" id="iconAutoSpeak" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+                    </svg>
+                </span>
+                <span class="action-label" id="labelAutoSpeak">Auto Speak</span>
+            </button>
+
+            <button type="button" id="btnClear" class="action-btn" title="Clear conversation">
+                <span class="action-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="3 6 5 6 21 6"></polyline>
+                        <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+                        <path d="M10 11v6"></path>
+                        <path d="M14 11v6"></path>
+                        <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path>
+                    </svg>
+                </span>
+                <span class="action-label">Clear</span>
+            </button>
+
+            <button type="button" id="btnSettings" class="action-btn" title="API &amp; Model Settings">
+                <span class="action-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="3"></circle>
+                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                    </svg>
+                </span>
+                <span class="action-label">Settings</span>
+            </button>
+        </nav>
+
+        <!-- Control Deck (Left middle on desktop, Bottom dock on mobile) -->
+        <aside class="controls-area" aria-label="Language and Voice Controls">
+            <!-- Language Pair Selector -->
+            <section class="deck-section lang-section">
+                <div class="section-heading">
+                    <span>Language Pair</span>
+                    <span class="section-meta">15 Languages</span>
+                </div>
+                <div class="lang-pair-grid">
+                    <div class="select-field">
+                        <label for="langA" class="field-tag">Language A</label>
+                        <select id="langA" aria-label="Language A"></select>
+                    </div>
+
+                    <button type="button" id="btnSwap" class="swap-btn" title="Swap Language A and Language B" aria-label="Swap languages">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="17 1 21 5 17 9"></polyline>
+                            <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
+                            <polyline points="7 23 3 19 7 15"></polyline>
+                            <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+                        </svg>
+                    </button>
+
+                    <div class="select-field">
+                        <label for="langB" class="field-tag">Language B</label>
+                        <select id="langB" aria-label="Language B"></select>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Active Speaking Direction -->
+            <section class="deck-section direction-section">
+                <div class="section-heading">
+                    <span>Speaking Direction</span>
+                    <kbd class="kbd-hint" title="Press Spacebar on desktop to switch direction">Space</kbd>
+                </div>
+                <div class="direction-grid" role="group" aria-label="Select translation direction">
+                    <button type="button" id="btnDirAtoB" class="dir-pill is-selected" data-direction="AtoB">
+                        <span class="dir-dot" aria-hidden="true"></span>
+                        <span class="dir-text" id="labelDirAtoB">Chinese (Simplified) &rarr; English (US)</span>
+                    </button>
+                    <button type="button" id="btnDirBtoA" class="dir-pill" data-direction="BtoA">
+                        <span class="dir-dot" aria-hidden="true"></span>
+                        <span class="dir-text" id="labelDirBtoA">English (US) &rarr; Chinese (Simplified)</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Voice Listening Trigger -->
+            <section class="deck-section voice-section">
+                <button type="button" id="btnListen" class="listen-btn" aria-pressed="false">
+                    <span class="listen-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                            <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                            <line x1="12" y1="19" x2="12" y2="23"></line>
+                            <line x1="8" y1="23" x2="16" y2="23"></line>
+                        </svg>
+                    </span>
+                    <span class="listen-label" id="listenLabel">Start Listening</span>
+                    <span class="wave-bars" aria-hidden="true">
+                        <i></i><i></i><i></i><i></i>
+                    </span>
+                </button>
+                <p class="voice-hint" id="voiceStatusHint">Live voice recognition &amp; instant translation</p>
+            </section>
+        </aside>
+
+        <!-- Stage Status Header (Desktop right top) -->
+        <div class="stage-top-area">
+            <div class="active-route-pill">
+                <span class="route-indicator" id="liveIndicator"></span>
+                <span class="route-label" id="activeRouteText">Chinese (Simplified) &rarr; English (US)</span>
+            </div>
+            <div class="stage-meta">
+                <span class="model-chip" id="activeModelChip" title="Active Gemini Model">gemini-3.5-flash-lite</span>
+                <span class="api-status-chip" id="apiStatusChip">Checking API...</span>
+            </div>
+        </div>
+
+        <!-- Conversation Feed -->
+        <main class="chat-area" id="chatFeed" aria-live="polite">
+            <div class="welcome-panel" id="welcomePanel">
+                <div class="welcome-badge">Live Bilingual Studio</div>
+                <h2 class="welcome-heading">Ready to translate your conversation</h2>
+                <p class="welcome-lead">Speak naturally or type below for instant AI translation with automatic voice playback.</p>
+                <div class="guide-cards">
+                    <div class="guide-card">
+                        <div class="guide-step">01</div>
+                        <h3>Pick Languages</h3>
+                        <p>Choose <strong>Language A</strong> and <strong>Language B</strong>, then tap <strong>Start Listening</strong> or type a message.</p>
+                    </div>
+                    <div class="guide-card">
+                        <div class="guide-step">02</div>
+                        <h3>Switch Speaker</h3>
+                        <p>Tap a direction pill or press <kbd>Spacebar</kbd> on desktop to switch who is speaking.</p>
+                    </div>
+                    <div class="guide-card">
+                        <div class="guide-step">03</div>
+                        <h3>Replay Anytime</h3>
+                        <p>Tap any translated card or its <strong>Listen</strong> button to hear it spoken aloud again.</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Bottom Message Composer -->
+        <form class="composer-area" id="composerForm" autocomplete="off">
+            <div class="composer-shell">
+                <input
+                    type="text"
+                    id="messageInput"
+                    class="composer-input"
+                    placeholder="Type a message to translate..."
+                    aria-label="Type a message to translate"
+                >
+                <button type="submit" id="btnSend" class="send-btn" title="Translate message">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="22" y1="2" x2="11" y2="13"></line>
+                        <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                    </svg>
+                    <span>Send</span>
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- API & Model Settings Modal -->
+    <div class="modal-backdrop" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle" hidden>
+        <div class="modal-card">
+            <div class="modal-header">
+                <div class="modal-title-group">
+                    <span class="modal-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="3"></circle>
+                            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                        </svg>
+                    </span>
+                    <div>
+                        <h2 id="settingsModalTitle">API &amp; Model Settings</h2>
+                        <p class="modal-subtitle">Configure your Google Gemini credentials and automatic model fallback</p>
+                    </div>
+                </div>
+                <button type="button" id="btnCloseModal" class="modal-close-btn" aria-label="Close settings">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+
+            <form id="settingsForm" class="modal-body">
+                <div class="form-group">
+                    <label for="inputApiKey" class="form-label">Google Gemini API Key</label>
+                    <p class="current-key-meta" id="currentKeyMeta">Current key: Not configured</p>
+                    <div class="password-wrap">
+                        <input
+                            type="password"
+                            id="inputApiKey"
+                            class="form-control"
+                            placeholder="Enter new API key (leave blank to keep current)"
+                            autocomplete="off"
+                            spellcheck="false"
+                        >
+                        <button type="button" id="btnToggleKey" class="eye-btn" aria-label="Show or hide API key" title="Show/Hide API key">
+                            <svg id="eyeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                <circle cx="12" cy="12" r="3"></circle>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="selectPrimaryModel" class="form-label">Primary Model</label>
+                    <select id="selectPrimaryModel" class="form-control">
+                        <option value="gemini-3.5-flash-lite">Gemini 3.5 Flash-Lite (gemini-3.5-flash-lite)</option>
+                        <option value="gemini-3.1-flash-lite">Gemini 3.1 Flash-Lite (gemini-3.1-flash-lite)</option>
+                        <option value="gemini-3.6-flash">Gemini 3.6 Flash (gemini-3.6-flash)</option>
+                        <option value="gemini-2.5-flash">Gemini 2.5 Flash (gemini-2.5-flash)</option>
+                        <option value="gemini-2.5-flash-lite">Gemini 2.5 Flash-Lite (gemini-2.5-flash-lite)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="selectFallbackModel" class="form-label">Fallback Model <span class="label-note">(auto-used if primary fails)</span></label>
+                    <select id="selectFallbackModel" class="form-control">
+                        <option value="gemini-3.1-flash-lite">Gemini 3.1 Flash-Lite (gemini-3.1-flash-lite)</option>
+                        <option value="gemini-3.5-flash-lite">Gemini 3.5 Flash-Lite (gemini-3.5-flash-lite)</option>
+                        <option value="gemini-3.6-flash">Gemini 3.6 Flash (gemini-3.6-flash)</option>
+                        <option value="gemini-2.5-flash-lite">Gemini 2.5 Flash-Lite (gemini-2.5-flash-lite)</option>
+                        <option value="gemini-2.5-flash">Gemini 2.5 Flash (gemini-2.5-flash)</option>
+                    </select>
+                </div>
+
+                <div class="settings-feedback" id="settingsFeedback" hidden></div>
+
+                <div class="modal-footer">
+                    <button type="button" id="btnTestApi" class="btn-secondary">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                            <polyline points="15 3 21 3 21 9"></polyline>
+                            <line x1="10" y1="14" x2="21" y2="3"></line>
+                        </svg>
+                        <span>Test API Connection</span>
+                    </button>
+                    <button type="submit" id="btnSaveSettings" class="btn-primary">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                        <span>Save</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="assets/js/app.js"></script>
+</body>
+</html>
